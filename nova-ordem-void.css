@@ -103,10 +103,12 @@ button,input,textarea,select{font-family:'Nunito',sans-serif!important}
   clip-path:polygon(0 2%,2% 0,98% 0,100% 2%,100% 98%,98% 100%,2% 100%,0 98%);
 }
 #content:after{
-  content:"";position:absolute;inset:-5px;z-index:-2;pointer-events:none;opacity:.7;
-  background:repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.22) 15px 17px,transparent 17px 27px);
-  mask:linear-gradient(90deg,#000 0 2px,transparent 22px calc(100% - 22px),#000 calc(100% - 2px));
+  content:"";position:absolute;inset:-5px;z-index:0;pointer-events:none;opacity:.72;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='44' viewBox='0 0 24 44'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.8'%3E%3Crect x='7' y='1' width='10' height='20' rx='5' transform='rotate(-28 12 11)'/%3E%3Crect x='7' y='23' width='10' height='20' rx='5' transform='rotate(28 12 33)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-y;background-position:left top,right top;background-size:22px 42px;
+  mask:linear-gradient(90deg,#000 0 18px,transparent 25px calc(100% - 25px),#000 calc(100% - 18px));
 }
+#content>*{position:relative;z-index:1}
 #content .panel,#content .card,#content .stat,#content .special,#content .no87-section,#content .no87-card,
 #content .v6-item,#content .v6-tile,#content .v6-form,#content .rows{
   border:1px solid rgba(255,255,255,.25)!important;border-radius:0!important;
