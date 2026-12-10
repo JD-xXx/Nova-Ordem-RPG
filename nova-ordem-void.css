@@ -198,3 +198,237 @@ footer{border-color:rgba(255,255,255,.22)!important;color:#858388!important;font
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* =========================================================
+   VOID UI — ornamental pass / supplied monochrome reference
+   Test branch only. Decorative layer; app logic is untouched.
+   ========================================================= */
+:root{
+  --void-white:#f4f2ee;
+  --void-silver:#b9b7b3;
+  --void-dim:#77757a;
+  --void-black:#050506;
+  --void-edge:rgba(244,242,238,.48);
+  --void-dot:rgba(244,242,238,.18);
+}
+
+/* A more deliberate, framed application shell */
+body{
+  background-color:#040405!important;
+  background-image:
+    radial-gradient(ellipse at 50% -12%,rgba(255,255,255,.09),transparent 43%),
+    linear-gradient(180deg,#09090b 0%,#030304 72%)!important;
+}
+body:before{
+  opacity:.24!important;
+  background-image:radial-gradient(rgba(255,255,255,.32) .7px,transparent .95px)!important;
+  background-size:8px 8px!important;
+}
+.side{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 42%),
+    linear-gradient(180deg,#0b0b0d 0%,#040405 100%)!important;
+  border-right:1px solid rgba(255,255,255,.34)!important;
+}
+.brand{position:relative}
+.brand:after{
+  content:"";position:absolute;left:8px;right:8px;bottom:-4px;height:7px;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.65) 0 1px,transparent 1.6px);
+  background-size:9px 7px;opacity:.45;
+}
+.logo{
+  position:relative!important;
+  outline:1px solid rgba(255,255,255,.2);outline-offset:4px;
+  box-shadow:0 0 24px rgba(255,255,255,.07),inset 0 0 14px rgba(0,0,0,.3);
+}
+.logo:before{
+  content:"";position:absolute;inset:-8px;
+  border:1px solid rgba(255,255,255,.22);
+  clip-path:polygon(0 18%,18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%);
+  pointer-events:none;
+}
+#nav button{
+  position:relative!important;min-height:41px!important;padding-left:13px!important;
+  border-radius:0!important;letter-spacing:.15px!important;
+}
+#nav button:after{
+  content:"";position:absolute;right:8px;top:50%;width:4px;height:4px;
+  border:1px solid rgba(255,255,255,.28);transform:translateY(-50%) rotate(45deg);
+}
+#nav button.active:after{background:#111;border-color:#111}
+#nav button.active{
+  background:linear-gradient(100deg,#f1efeb 0%,#d9d7d3 78%,#bdbbb7 100%)!important;
+  color:#080809!important;border-color:#fff!important;
+  box-shadow:4px 4px 0 rgba(255,255,255,.13),inset 0 0 0 2px rgba(0,0,0,.08)!important;
+}
+#nav button.active:before{color:#111!important}
+#nav button:hover:not(.active){
+  background:linear-gradient(90deg,rgba(255,255,255,.09),transparent)!important;
+  border-color:rgba(255,255,255,.3)!important;
+}
+
+/* Angular institutional title plaque */
+.heading{
+  width:min(820px,100%)!important;min-height:82px;
+  display:block!important;isolation:isolate;
+  padding:14px 28px 16px!important;
+  background:linear-gradient(105deg,#f4f2ee 0%,#dedcd7 72%,#b9b7b3 100%)!important;
+  clip-path:polygon(0 0,96% 0,100% 17%,98.6% 100%,2% 100%,0 82%)!important;
+  border:0!important;
+  box-shadow:7px 7px 0 rgba(255,255,255,.09)!important;
+}
+.heading:before{
+  content:"";position:absolute;inset:5px 7px;z-index:-1;
+  border:1px solid rgba(20,20,20,.28);
+  clip-path:polygon(0 0,96% 0,100% 17%,98.6% 100%,2% 100%,0 82%);
+}
+.heading:after{
+  content:"";position:absolute;right:20px;top:9px;bottom:9px;width:27%;
+  opacity:.2;background-image:radial-gradient(#171719 .8px,transparent 1px);
+  background-size:6px 6px;border:0;
+}
+.heading .eyebrow{color:#4b494d!important;font-weight:700!important}
+.heading h2{color:#080809!important;font-weight:900!important;letter-spacing:-.045em!important}
+.heading p{color:#454348!important}
+.no-page-context{
+  border:1px solid rgba(255,255,255,.3)!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.015))!important;
+}
+
+/* Main content frame: irregular metal edges + linked chain ornament */
+#content{
+  position:relative!important;isolation:isolate;
+  padding:28px 27px 32px!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  outline:1px solid rgba(255,255,255,.12);outline-offset:5px;
+  background:
+    linear-gradient(145deg,rgba(16,16,18,.98),rgba(4,4,5,.99))!important;
+  box-shadow:0 20px 65px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#content:before{
+  content:"";position:absolute;inset:8px;z-index:0;pointer-events:none;
+  border:1px solid rgba(255,255,255,.19);
+  clip-path:polygon(0 1.8%,1.8% 0,98.2% 0,100% 1.8%,100% 98.2%,98.2% 100%,1.8% 100%,0 98.2%);
+}
+#content:after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  opacity:.54;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='46' viewBox='0 0 26 46'%3E%3Cg fill='none' stroke='%23e9e7e3' stroke-width='2.2'%3E%3Crect x='8' y='1' width='10' height='19' rx='5' transform='rotate(-24 13 10)'/%3E%3Crect x='8' y='26' width='10' height='19' rx='5' transform='rotate(24 13 36)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='46' viewBox='0 0 26 46'%3E%3Cg fill='none' stroke='%23e9e7e3' stroke-width='2.2'%3E%3Crect x='8' y='1' width='10' height='19' rx='5' transform='rotate(-24 13 10)'/%3E%3Crect x='8' y='26' width='10' height='19' rx='5' transform='rotate(24 13 36)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-y,repeat-y;
+  background-size:18px 34px,18px 34px;
+  background-position:left 5px,right 5px;
+  mask-image:linear-gradient(90deg,#000 0 15px,transparent 22px calc(100% - 22px),#000 calc(100% - 15px));
+}
+#content>*{position:relative;z-index:1}
+
+/* Panels look like forged plaques rather than generic web cards */
+#content .panel,#content .card,#content .stat,#content .special,
+#content .no87-section,#content .no87-card,#content .v6-item,
+#content .v6-tile,#content .v6-form,#content .cc-card{
+  position:relative!important;overflow:hidden;
+  border:1px solid rgba(255,255,255,.31)!important;
+  border-radius:0!important;
+  background:
+    linear-gradient(145deg,rgba(23,23,25,.98),rgba(8,8,10,.99))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.075),0 11px 28px rgba(0,0,0,.42)!important;
+}
+#content .panel:before,#content .card:before,#content .stat:before,
+#content .special:before,#content .no87-section:before,#content .no87-card:before{
+  content:"";position:absolute;inset:5px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.11);
+  clip-path:polygon(0 0,94% 0,100% 12%,100% 100%,6% 100%,0 88%);
+}
+#content .panel:after,#content .card:after,#content .stat:after,
+#content .special:after,#content .no87-section:after,#content .no87-card:after{
+  content:"";position:absolute;top:0;left:0;width:48px;height:2px;
+  background:linear-gradient(90deg,#fff,rgba(255,255,255,.05));
+}
+#content .card,#content .stat{padding:21px!important}
+#content .card h3,#content .panel h3,#content .no87-card h4{
+  color:#f2f0ec!important;font-weight:900!important;letter-spacing:-.025em!important;
+}
+#content .stat small,#content .code,#content .no87-tag,
+#content .v6-pill{
+  color:#c9c7c3!important;font:8px 'Space Mono',monospace!important;
+  letter-spacing:1.5px!important;
+}
+#content .stat strong{color:#fff!important;font-weight:900!important}
+#content p,#content .row span,#content .stat span{
+  color:#c0bec1!important;
+}
+
+/* Plaque-like action controls, including the system-card actions */
+#content button:not(.close):not(.save),
+#content .card button,#content .home-actions button,
+#content .v6-item button,#content .v6-form .v6-action{
+  min-height:38px;padding:9px 17px!important;
+  border:1px solid #fff!important;border-radius:0!important;
+  background:linear-gradient(105deg,#f2f0ec,#d4d2ce)!important;
+  color:#09090a!important;font:900 10px 'Nunito',sans-serif!important;
+  letter-spacing:.7px!important;
+  clip-path:polygon(0 0,94% 0,100% 18%,100% 100%,6% 100%,0 82%)!important;
+  box-shadow:4px 4px 0 rgba(255,255,255,.13)!important;
+  transition:transform .18s ease,filter .18s ease!important;
+}
+#content button:not(.close):not(.save):hover,
+#content .card button:hover,#content .home-actions button:hover,
+#content .v6-item button:hover{
+  transform:translate(-1px,-2px)!important;filter:brightness(1.12);
+}
+#content button:focus-visible,#nav button:focus-visible{
+  outline:2px solid #fff!important;outline-offset:3px!important;
+}
+
+/* Icon plaques and illustrated glyphs */
+#content .feature .glyph,#content .v6-tile .symbol{
+  width:44px!important;height:44px!important;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.58)!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025))!important;
+  color:#f4f2ee!important;font-size:20px!important;
+  clip-path:polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%);
+  box-shadow:inset 0 0 16px rgba(255,255,255,.04);
+}
+#content .feature h3{font-weight:900!important}
+#content .feature-grid{background:rgba(255,255,255,.28)!important}
+#content .feature{background:linear-gradient(145deg,#151517,#080809)!important}
+
+/* Keep the mobile dock visually integrated with the same system */
+#no-mobile-nav{
+  border-top:1px solid rgba(255,255,255,.48)!important;
+  background:rgba(5,5,6,.97)!important;
+  box-shadow:0 -9px 30px rgba(0,0,0,.75)!important;
+}
+#no-mobile-nav button{min-height:55px!important;color:#aaa!important}
+#no-mobile-nav button.active{color:#fff!important}
+#no-mobile-nav button.active:before{
+  content:"";position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:#fff;box-shadow:0 0 10px rgba(255,255,255,.5);
+}
+#no-mobile-nav button b{
+  display:grid;place-items:center;width:25px;height:25px;margin:0 auto 3px;
+  border:1px solid rgba(255,255,255,.28);font-size:15px;
+}
+#no-mobile-nav button.active b{background:#efede9;color:#080809;border-color:#fff}
+
+/* Compact screens: preserve the frame without squeezing content */
+@media(max-width:760px){
+  #content{padding:20px 17px 26px!important;outline-offset:3px}
+  #content:after{opacity:.32;background-size:13px 27px,13px 27px}
+  .heading{width:100%!important;padding:12px 18px 14px!important;min-height:72px}
+  .heading:after{right:12px;width:25%}
+  #content .cards{grid-template-columns:1fr!important}
+  #content .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #content .special-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  #content{padding:17px 13px 23px!important}
+  #content .special-grid{grid-template-columns:1fr!important}
+  .heading h2{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #content button,#content .card{transition:none!important}
+}
